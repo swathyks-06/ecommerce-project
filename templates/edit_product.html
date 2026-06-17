@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Edit Product - ShopEasy{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <i class="bi bi-pencil"></i> Edit Product
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('edit_product', product_id=product.id) }}">
+                    <div class="mb-3 text-center">
+                        <img src="{{ product.image }}" alt="{{ product.name }}" style="max-height: 150px; border-radius: 8px;">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Product Name</label>
+                        <input type="text" class="form-control" name="name" value="{{ product.name }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" name="description" rows="3" required>{{ product.description }}</textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Price ($)</label>
+                            <input type="number" class="form-control" name="price" step="0.01" min="0" value="{{ product.price }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Stock Quantity</label>
+                            <input type="number" class="form-control" name="stock" min="0" value="{{ product.stock }}" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" name="category" required>
+                            {% for cat in ['Electronics', 'Books', 'Clothing', 'Home'] %}
+                            <option value="{{ cat }}" {% if product.category == cat %}selected{% endif %}>{{ cat }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Image URL</label>
+                        <input type="text" class="form-control" name="image" value="{{ product.image }}">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-check-circle"></i> Update Product
+                    </button>
+                    <a href="{{ url_for('admin') }}" class="btn btn-outline-secondary w-100 mt-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

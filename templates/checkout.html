@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Checkout - ShopEasy{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4"><i class="bi bi-credit-card"></i> Checkout</h2>
+
+<div class="row">
+    <div class="col-md-7 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">Shipping Information</div>
+            <div class="card-body">
+                <p class="text-muted">This is a demo checkout. No real payment will be processed.</p>
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" value="{{ current_user.name }}" readonly>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" value="{{ current_user.email }}" readonly>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Shipping Address</label>
+                    <input type="text" class="form-control" placeholder="123 Main Street, City, Country" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Payment Method</label>
+                    <select class="form-select">
+                        <option>Cash on Delivery</option>
+                        <option>Credit / Debit Card (Demo)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">Order Summary</div>
+            <div class="card-body">
+                {% for item in cart_items %}
+                <div class="d-flex justify-content-between mb-2">
+                    <span>{{ item.product.name }} x{{ item.quantity }}</span>
+                    <span>${{ "%.2f"|format(item.product.price * item.quantity) }}</span>
+                </div>
+                {% endfor %}
+                <hr>
+                <div class="d-flex justify-content-between fw-bold fs-5">
+                    <span>Total</span>
+                    <span>${{ "%.2f"|format(total) }}</span>
+                </div>
+
+                <form method="POST" action="{{ url_for('checkout') }}">
+                    <button type="submit" class="btn btn-success w-100 mt-3">
+                        <i class="bi bi-check-circle"></i> Place Order
+                    </button>
+                </form>
+                <a href="{{ url_for('cart') }}" class="btn btn-outline-secondary w-100 mt-2">
+                    Back to Cart
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

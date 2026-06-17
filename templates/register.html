@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Register - ShopEasy{% endblock %}
+
+{% block content %}
+
+<div class="card auth-card shadow-sm">
+    <div class="card-body p-4">
+        <h3 class="text-center mb-4"><i class="bi bi-person-plus"></i> Create Account</h3>
+
+        <form method="POST" action="{{ url_for('register') }}">
+            <div class="mb-3">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="name" name="name" required placeholder="John Doe">
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="email" name="email" required placeholder="you@example.com">
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required placeholder="Choose a password" minlength="4">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+        </form>
+
+        <p class="text-center mt-3 mb-0">
+            Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}
